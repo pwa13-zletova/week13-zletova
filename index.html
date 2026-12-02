@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шығындар есебі | Учёт расходов</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#1e3a8a">
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1 id="title">Шығындар есебі</h1>
+      <button type="button" class="lang-btn" id="langBtn">RU</button>
+    </div>
+
+    <div class="total-card" id="totalCard">
+      <div class="total-label" id="totalLabel">Жалпы сомасы:</div>
+      <div class="total-amount" id="totalAmount">0 ₸</div>
+      <div class="budget-status" id="budgetStatus">Лимит орнатылмаған</div>
+    </div>
+
+    <div class="budget-box">
+      <label for="limitInput" id="limitLabel">Шығын лимиті (₸):</label>
+      <div class="budget-row">
+        <input type="number" id="limitInput" placeholder="Мысалы, 10000" min="0" step="any">
+        <button type="button" class="sec-btn" id="saveLimitBtn">Сақтау</button>
+      </div>
+      <div class="warning-banner" id="warningBanner"></div>
+    </div>
+
+    <form id="expenseForm">
+      <input type="text" id="nameInput" placeholder="Шығын атауы (мысалы, Такси)">
+      <select id="categoryInput">
+        <option value="transport">Көлік / Транспорт</option>
+        <option value="office">Кеңсе тауарлары / Канцелярия</option>
+        <option value="meals">Тамақтану / Питание</option>
+        <option value="other">Басқа / Прочее</option>
+      </select>
+      <input type="number" id="amountInput" placeholder="Сомасы (₸)" step="any">
+      <div class="error" id="errorMsg">Дұрыс атау мен оң соманы енгізіңіз!</div>
+      <button type="submit" class="add-btn" id="addBtn">Қосу</button>
+    </form>
+
+    <ul id="expenseList"></ul>
+  </div>
+
+  <script src="./script.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
